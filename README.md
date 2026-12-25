@@ -1,8 +1,15 @@
 # Playwright QA, Accessibility & CI Health Audit Kit
 
+![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
+![Dependencies: 0](https://img.shields.io/badge/dependencies-0-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+**Live Storefront:** [rohitkumar59.github.io/playwright-qa-audit-kit](https://rohitkumar59.github.io/playwright-qa-audit-kit/)
+**Sample Audit Report:** [View Interactive Demo Report](https://rohitkumar59.github.io/playwright-qa-audit-kit/sample-output/sample-audit-report.html)
+
 Zero-dependency Node.js toolkit to audit web pages (Security Headers, SEO, WCAG 2.2 AA static checks, Performance hygiene) **and** triage Playwright JSON test reports—built both as a **GitHub Actions CI gate** and a **productized client audit service**.
 
-## Quick Start (No `npm install` needed!)
+## Quick Start (No `npm install` needed)
 
 ```bash
 # 1. Run against the included sample fixtures
@@ -51,8 +58,7 @@ node --test audit-cli.test.mjs
 
 - `audit-cli.mjs` — Zero-dependency audit & report generator CLI
 - `audit-cli.test.mjs` — Automated unit + CLI integration test suite
-- `storefront.html` — Ready-to-deploy landing page with pricing & CI ROI Calculator
+- `index.html` / `storefront.html` — Ready-to-deploy landing page with pricing & CI ROI Calculator
+- `.github/workflows/qa-audit.yml` — Drop-in GitHub Actions workflow
 - `fixtures/` — Sample HTML, response headers, and Playwright JSON report
 - `sample-output/` — Pre-generated HTML, Markdown, and JSON audit reports
-- `go-to-market/outreach-templates.md` — Cold email, LinkedIn, and Upwork templates
-- `go-to-market/gumroad-listing.md` — Ready-to-paste digital product listing copy

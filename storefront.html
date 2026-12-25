@@ -18,6 +18,9 @@
     .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
     .logo { font-weight:700; font-size:17px; color:var(--text); text-decoration:none; }
     .nav-links { display:flex; gap:18px; align-items:center; font-size:14px; }
+    .curr-toggle { display:inline-flex; background:#0d1426; border:1px solid var(--border); border-radius:999px; padding:3px; gap:2px; }
+    .curr-toggle button { background:transparent; color:var(--muted); border:0; border-radius:999px; padding:4px 10px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .curr-toggle button.active { background:var(--accent); color:#fff; }
     .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:11px 20px; border-radius:10px; border:0; cursor:pointer; font-size:15px; }
     .btn-ghost { background:transparent; border:1px solid var(--border); color:var(--text); }
     .hero { padding:64px 0 48px; text-align:center; }
@@ -57,6 +60,10 @@
         <a href="#included">What's Audited</a>
         <a href="#roi">ROI Calculator</a>
         <a href="#pricing">Pricing</a>
+        <div class="curr-toggle" role="group" aria-label="Currency switcher">
+          <button type="button" class="active" data-currency="INR">₹ INR</button>
+          <button type="button" data-currency="USD">$ USD</button>
+        </div>
         <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=48-Hour%20QA%20Audit%20Inquiry">Request Audit</a>
       </nav>
     </div>
@@ -111,14 +118,14 @@
             <input id="hours" type="range" min="0.5" max="10" step="0.5" value="2.5">
           </div>
           <div class="field">
-            <label for="rate"><span>Blended hourly cost (USD)</span><strong id="rate-val">$65/hr</strong></label>
-            <input id="rate" type="range" min="20" max="150" step="5" value="65">
+            <label for="rate"><span id="rate-label">Blended hourly cost (INR)</span><strong id="rate-val">₹2,500/hr</strong></label>
+            <input id="rate" type="range" min="500" max="10000" step="250" value="2500">
           </div>
         </div>
         <div class="result-box">
           <div style="color:var(--muted);font-size:14px">Estimated Monthly Cost of Flaky / Slow CI</div>
-          <div class="result-num" id="monthly-cost">$3,900</div>
-          <p style="margin:6px 0 18px;color:var(--muted);font-size:13.5px">That's <strong id="annual-cost">$46,800/year</strong> in preventable drag. A single $299 audit pays for itself in days.</p>
+          <div class="result-num" id="monthly-cost">₹1,50,000</div>
+          <p style="margin:6px 0 18px;color:var(--muted);font-size:13.5px">That's <strong id="annual-cost">₹18,00,000/year</strong> in preventable drag. A single <span id="roi-audit-price">₹24,999</span> audit pays for itself in days.</p>
           <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=Fix%20Our%20Playwright%20CI%20Pipeline">Cut Our CI Waste</a>
         </div>
       </div>
@@ -131,7 +138,7 @@
         <article class="card price-card">
           <div>
             <h3>DIY Audit Kit (Digital)</h3>
-            <div class="price">$39 <small>one-time</small></div>
+            <div class="price"><span id="price-kit">₹2,999</span> <small>one-time</small></div>
             <p>For SDETs, freelancers &amp; teams who want the white-label CLI.</p>
             <ul class="features">
               <li>Zero-dependency Audit CLI (<code>audit-cli.mjs</code>)</li>
@@ -142,13 +149,13 @@
             </ul>
           </div>
           <!-- Replace href with your live Gumroad or Lemon Squeezy link -->
-          <a class="btn btn-ghost" href="mailto:rohitkumar5586@gmail.com?subject=Buy%20Playwright%20QA%20Audit%20Kit%20(%2439)">Get the Kit</a>
+          <a class="btn btn-ghost" id="cta-kit" href="mailto:rohitkumar5586@gmail.com?subject=Buy%20Playwright%20QA%20Audit%20Kit%20(INR%202999)">Get the Kit</a>
         </article>
 
         <article class="card price-card featured">
           <div>
             <h3>48-Hour Health Audit</h3>
-            <div class="price">$299 <small>fixed scope</small></div>
+            <div class="price"><span id="price-audit">₹24,999</span> <small>fixed scope</small></div>
             <p>Best for SaaS startups &amp; agencies preparing a release.</p>
             <ul class="features">
               <li>Full public URL + Playwright JSON audit</li>
@@ -159,13 +166,13 @@
             </ul>
           </div>
           <!-- Replace href with your live Topmate / Calendly / Razorpay link -->
-          <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=Book%2048-Hour%20QA%20Audit%20(%24299)">Book 48-Hr Audit</a>
+          <a class="btn" id="cta-audit" href="mailto:rohitkumar5586@gmail.com?subject=Book%2048-Hour%20QA%20Audit%20(INR%2024999)">Book 48-Hr Audit</a>
         </article>
 
         <article class="card price-card">
           <div>
             <h3>Audit + CI Setup Sprint</h3>
-            <div class="price">$799 <small>1-week sprint</small></div>
+            <div class="price"><span id="price-sprint">₹64,999</span> <small>1-week sprint</small></div>
             <p>Hands-on implementation into your GitHub repository.</p>
             <ul class="features">
               <li>Everything in the 48-Hour Health Audit</li>
@@ -175,7 +182,7 @@
               <li>30-min team handover call</li>
             </ul>
           </div>
-          <a class="btn btn-ghost" href="mailto:rohitkumar5586@gmail.com?subject=Book%20Audit%20%2B%20CI%20Setup%20Sprint%20(%24799)">Book Sprint</a>
+          <a class="btn btn-ghost" id="cta-sprint" href="mailto:rohitkumar5586@gmail.com?subject=Book%20Audit%20%2B%20CI%20Setup%20Sprint%20(INR%2064999)">Book Sprint</a>
         </article>
       </div>
     </section>
@@ -197,20 +204,63 @@
     const devs = document.getElementById('devs');
     const hours = document.getElementById('hours');
     const rate = document.getElementById('rate');
-    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    let currency = 'INR';
+
+    const CURRENCIES = {
+      INR: {
+        locale: 'en-IN', symbol: '₹', label: 'Blended hourly cost (INR)',
+        min: 500, max: 10000, step: 250, defaultRate: 2500,
+        kit: '₹2,999', audit: '₹24,999', sprint: '₹64,999',
+        kitSub: 'INR 2999', auditSub: 'INR 24999', sprintSub: 'INR 64999'
+      },
+      USD: {
+        locale: 'en-US', symbol: '$', label: 'Blended hourly cost (USD)',
+        min: 20, max: 150, step: 5, defaultRate: 65,
+        kit: '$39', audit: '$299', sprint: '$799',
+        kitSub: '$39', auditSub: '$299', sprintSub: '$799'
+      }
+    };
+
+    const fmt = (n) => {
+      const cfg = CURRENCIES[currency];
+      return cfg.symbol + Math.round(n).toLocaleString(cfg.locale);
+    };
+
+    function applyCurrency(next) {
+      currency = next;
+      const cfg = CURRENCIES[currency];
+      document.querySelectorAll('.curr-toggle button').forEach(b => {
+        b.classList.toggle('active', b.dataset.currency === currency);
+      });
+      document.getElementById('rate-label').textContent = cfg.label;
+      rate.min = cfg.min; rate.max = cfg.max; rate.step = cfg.step; rate.value = cfg.defaultRate;
+      document.getElementById('price-kit').textContent = cfg.kit;
+      document.getElementById('price-audit').textContent = cfg.audit;
+      document.getElementById('price-sprint').textContent = cfg.sprint;
+      document.getElementById('roi-audit-price').textContent = cfg.audit;
+      document.getElementById('cta-kit').href = 'mailto:rohitkumar5586@gmail.com?subject=' + encodeURIComponent('Buy Playwright QA Audit Kit (' + cfg.kitSub + ')');
+      document.getElementById('cta-audit').href = 'mailto:rohitkumar5586@gmail.com?subject=' + encodeURIComponent('Book 48-Hour QA Audit (' + cfg.auditSub + ')');
+      document.getElementById('cta-sprint').href = 'mailto:rohitkumar5586@gmail.com?subject=' + encodeURIComponent('Book Audit + CI Setup Sprint (' + cfg.sprintSub + ')');
+      update();
+    }
+
     function update() {
       const d = Number(devs.value);
       const h = Number(hours.value);
       const r = Number(rate.value);
       document.getElementById('devs-val').textContent = String(d);
       document.getElementById('hours-val').textContent = h + ' hrs';
-      document.getElementById('rate-val').textContent = '$' + r + '/hr';
+      document.getElementById('rate-val').textContent = fmt(r) + '/hr';
       const monthly = d * h * r * 4;
       document.getElementById('monthly-cost').textContent = fmt(monthly);
       document.getElementById('annual-cost').textContent = fmt(monthly * 12) + '/year';
     }
+
+    document.querySelectorAll('.curr-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => applyCurrency(btn.dataset.currency));
+    });
     [devs, hours, rate].forEach(el => el.addEventListener('input', update));
-    update();
+    applyCurrency('INR');
   </script>
 </body>
 </html>

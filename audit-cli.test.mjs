@@ -132,3 +132,56 @@ test('CLI generates HTML/MD/JSON outputs and enforces --fail-under exit code', (
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('accessibility avoids false positives for wrapped labels, labeled icon buttons, and comments/scripts', () => {
+  const html = `<html lang="en"><body><main>
+    <h1>Accessible Page</h1>
+    <!-- <div id="dup"></div> <img src="commented.png"> -->
+    <script>const tpl = '<div id="dup"></div><input type="text">';</script>
+    <div id="dup">Real</div>
+    <label>Email <input type="email" name="email"></label>
+    <button type="button"><img src="/icon.png" alt="Search"></button>
+    <button type="button"><svg aria-label="Menu"></svg></button>
+  </main></body></html>`;
+  const res = auditAccessibility(html);
+  assert.equal(res.score, 100);
+  assert.equal(res.findings.length, 0);
+});
+
+test('seo flags empty canonical href and empty og:title content', () => {
+  const html = `<html><head>
+    <title>Valid Long Enough Title Here</title>
+    <meta name="description" content="Good description">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="Present">
+  </head></html>`;
+  const seo = auditSeo(html);
+  assert.ok(seo.findings.some((f) => f.id === 'SEO-005'));
+  assert.ok(seo.findings.some((f) => f.id === 'SEO-006'));
+});
+
+test('playwright passRate excludes skipped tests from denominator', () => {
+  const pw = auditPlaywrightReport({
+    suites: [{
+      title: 's.spec.ts',
+      specs: [
+        { title: 'a', tests: [{ status: 'expected', results: [{ status: 'passed', duration: 100 }] }] },
+        { title: 'b', tests: [{ status: 'skipped', results: [] }] },
+      ],
+    }],
+  });
+  assert.equal(pw.summary.passRate, 100);
+  assert.equal(pw.summary.skipped, 1);
+});
+
+test('CLI rejects invalid URL scheme cleanly', () => {
+  let exitCode = 0;
+  try {
+    execFileSync(process.execPath, [CLI_PATH, '--url', 'file:///etc/passwd'], { stdio: 'pipe' });
+  } catch (err) {
+    exitCode = err.status;
+  }
+  assert.equal(exitCode, 1);
+});

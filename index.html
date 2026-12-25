@@ -61,8 +61,8 @@
         <a href="#roi">ROI Calculator</a>
         <a href="#pricing">Pricing</a>
         <div class="curr-toggle" role="group" aria-label="Currency switcher">
-          <button type="button" class="active" data-currency="INR">₹ INR</button>
-          <button type="button" data-currency="USD">$ USD</button>
+          <button type="button" class="active" aria-pressed="true" data-currency="INR">₹ INR</button>
+          <button type="button" aria-pressed="false" data-currency="USD">$ USD</button>
         </div>
         <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=48-Hour%20QA%20Audit%20Inquiry">Request Audit</a>
       </nav>
@@ -230,7 +230,9 @@
       currency = next;
       const cfg = CURRENCIES[currency];
       document.querySelectorAll('.curr-toggle button').forEach(b => {
-        b.classList.toggle('active', b.dataset.currency === currency);
+        const isActive = b.dataset.currency === currency;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
       });
       document.getElementById('rate-label').textContent = cfg.label;
       rate.min = cfg.min; rate.max = cfg.max; rate.step = cfg.step; rate.value = cfg.defaultRate;

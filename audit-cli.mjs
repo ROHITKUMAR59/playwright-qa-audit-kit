@@ -116,6 +116,13 @@ function stripTags(html) {
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function stripNonContentBlocks(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+}
+
 function normalizeHeaders(raw) {
   const out = {};
   if (!raw || typeof raw !== 'object') return out;
@@ -283,8 +290,9 @@ export function auditSeo(html) {
     });
   }
 
-  const canonical = /<link\b[^>]*rel\s*=\s*["']?canonical["']?[^>]*>/i.test(head);
-  if (!canonical) {
+  const canonicalTag = (head.match(/<link\b[^>]*rel\s*=\s*["']?canonical["']?[^>]*>/i) || [''])[0];
+  const canonicalHref = canonicalTag ? (getAttr(canonicalTag, 'href') || '') : '';
+  if (!canonicalHref) {
     findings.push({
       id: 'SEO-005',
       category: 'SEO',
@@ -295,7 +303,11 @@ export function auditSeo(html) {
     });
   }
 
-  if (!hasMetaProp('og:title') || !hasMetaProp('og:description')) {
+  const ogTitle = hasMetaProp('og:title');
+  const ogDesc = hasMetaProp('og:description');
+  const hasOgTitle = Boolean(ogTitle && (getAttr(ogTitle, 'content') || ''));
+  const hasOgDesc = Boolean(ogDesc && (getAttr(ogDesc, 'content') || ''));
+  if (!hasOgTitle || !hasOgDesc) {
     findings.push({
       id: 'SEO-006',
       category: 'SEO',
@@ -311,8 +323,9 @@ export function auditSeo(html) {
 }
 
 export function auditAccessibility(html) {
+  const cleanHtml = stripNonContentBlocks(html);
   const findings = [];
-  const htmlTag = (html.match(/<html\b[^>]*>/i) || [''])[0];
+  const htmlTag = (cleanHtml.match(/<html\b[^>]*>/i) || [''])[0];
   if (!htmlTag || !getAttr(htmlTag, 'lang')) {
     findings.push({
       id: 'A11Y-001',
@@ -324,7 +337,7 @@ export function auditAccessibility(html) {
     });
   }
 
-  if (!/<main\b[^>]*>|role\s*=\s*["']main["']/i.test(html)) {
+  if (!/<main\b[^>]*>|role\s*=\s*["']main["']/i.test(cleanHtml)) {
     findings.push({
       id: 'A11Y-002',
       category: 'Accessibility',
@@ -335,7 +348,7 @@ export function auditAccessibility(html) {
     });
   }
 
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  const imgs = [...cleanHtml.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
   const imgsMissingAlt = imgs.filter((t) => !hasAttr(t, 'alt'));
   if (imgsMissingAlt.length > 0) {
     findings.push({
@@ -348,13 +361,16 @@ export function auditAccessibility(html) {
     });
   }
 
-  // Labels check
+  // Labels check: explicit for=, aria-label, aria-labelledby, title, OR wrapped inside <label>...</label>
   const forIds = new Set(
-    [...html.matchAll(/<label\b[^>]*>/gi)]
+    [...cleanHtml.matchAll(/<label\b[^>]*>/gi)]
       .map((m) => getAttr(m[0], 'for'))
       .filter(Boolean)
   );
-  const inputs = [...html.matchAll(/<(input|select|textarea)\b[^>]*>/gi)].map((m) => m[0]);
+  const htmlWithoutWrappedLabels = cleanHtml.replace(/<label\b[^>]*>[\s\S]*?<\/label>/gi, (block) =>
+    block.replace(/<(input|select|textarea)\b[^>]*>/gi, '')
+  );
+  const inputs = [...htmlWithoutWrappedLabels.matchAll(/<(input|select|textarea)\b[^>]*>/gi)].map((m) => m[0]);
   let unlabeledCount = 0;
   for (const tag of inputs) {
     const type = (getAttr(tag, 'type') || '').toLowerCase();
@@ -378,12 +394,20 @@ export function auditAccessibility(html) {
     });
   }
 
-  // Empty buttons
-  const buttons = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
+  // Empty buttons (accept text, aria-label, aria-labelledby, title, <img alt="...">, <svg aria-label|title>)
+  const buttons = [...cleanHtml.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
   let emptyButtons = 0;
   for (const [, attrs, inner] of buttons) {
-    const hasAria = Boolean(getAttr(`<button ${attrs}>`, 'aria-label') || getAttr(`<button ${attrs}>`, 'aria-labelledby'));
-    if (!hasAria && stripTags(inner).length === 0) emptyButtons++;
+    const btnTag = `<button ${attrs}>`;
+    const hasAria = Boolean(
+      getAttr(btnTag, 'aria-label') ||
+      getAttr(btnTag, 'aria-labelledby') ||
+      getAttr(btnTag, 'title')
+    );
+    const hasAltImg = [...inner.matchAll(/<img\b[^>]*>/gi)].some((m) => Boolean(getAttr(m[0], 'alt')));
+    const hasLabeledSvg = /<svg\b[^>]*\baria-label\s*=\s*["'][^"']+["']/i.test(inner) ||
+      /<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(inner);
+    if (!hasAria && !hasAltImg && !hasLabeledSvg && stripTags(inner).length === 0) emptyButtons++;
   }
   if (emptyButtons > 0) {
     findings.push({
@@ -397,7 +421,7 @@ export function auditAccessibility(html) {
   }
 
   // Heading hierarchy
-  const headings = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
+  const headings = [...cleanHtml.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
   if (headings.length > 0 && !headings.includes(1)) {
     findings.push({
       id: 'A11Y-006',
@@ -426,10 +450,10 @@ export function auditAccessibility(html) {
     });
   }
 
-  // Duplicate IDs
+  // Duplicate IDs (ignores comments, scripts, styles)
   const seenIds = new Set();
   const dupIds = new Set();
-  for (const m of html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
+  for (const m of cleanHtml.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
     const id = (m[1] ?? m[2] ?? '').trim();
     if (!id) continue;
     if (seenIds.has(id)) dupIds.add(id);
@@ -500,7 +524,8 @@ export function auditPerformance(html, rawHeaders = {}) {
     });
   }
 
-  const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  const cleanHtml = stripNonContentBlocks(html);
+  const imgs = [...cleanHtml.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
   const imgsNoDims = imgs.filter((t) => !hasAttr(t, 'width') || !hasAttr(t, 'height'));
   if (imgsNoDims.length > 0) {
     findings.push({
@@ -622,8 +647,9 @@ export function auditPlaywrightReport(reportJson) {
   const flaky = cases.filter((c) => c.status === 'flaky').length;
   const failed = cases.filter((c) => c.status === 'unexpected' || c.status === 'failed' || c.status === 'timedOut').length;
   const skipped = cases.filter((c) => c.status === 'skipped').length;
-  const passRate = total > 0 ? Math.round(((passed + flaky) / total) * 1000) / 10 : 100;
-  const flakeRate = total > 0 ? Math.round((flaky / total) * 1000) / 10 : 0;
+  const executed = total - skipped;
+  const passRate = executed > 0 ? Math.round(((passed + flaky) / executed) * 1000) / 10 : 100;
+  const flakeRate = executed > 0 ? Math.round((flaky / executed) * 1000) / 10 : 0;
   const avgDurationMs = total > 0 ? Math.round(cases.reduce((s, c) => s + c.durationMs, 0) / total) : 0;
 
   const bucketCounts = {};
@@ -923,6 +949,7 @@ export function renderHtml(result, opts) {
         <button data-filter="high">High (${result.counts.high})</button>
         <button data-filter="medium">Medium (${result.counts.medium})</button>
         <button data-filter="low">Low (${result.counts.low})</button>
+        ${result.counts.info > 0 ? `<button data-filter="info">Info (${result.counts.info})</button>` : ''}
       </div>
       <div id="findings-list">${findingRows || '<p class="muted">No issues found. Nice work!</p>'}</div>
     </section>
@@ -988,7 +1015,16 @@ Options:
   let target = args.url || args.html || args.playwrightJson;
 
   if (args.url) {
-    const fetched = await fetchUrl(args.url, args.timeoutMs);
+    let parsed;
+    try {
+      parsed = new URL(args.url);
+    } catch {
+      throw new Error(`Invalid URL: ${args.url}`);
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      throw new Error(`Unsupported URL scheme: ${parsed.protocol} (use http:// or https://)`);
+    }
+    const fetched = await fetchUrl(parsed.href, args.timeoutMs);
     html = fetched.html;
     headers = fetched.headers;
   } else if (args.html) {
@@ -1004,10 +1040,11 @@ Options:
 
   const result = runAudit({ target, html, headers, playwrightJson });
 
+  const safePrefix = path.basename(args.prefix).replace(/[^a-zA-Z0-9._-]/g, '-') || 'audit-report';
   fs.mkdirSync(args.outDir, { recursive: true });
-  const jsonPath = path.join(args.outDir, `${args.prefix}.json`);
-  const mdPath = path.join(args.outDir, `${args.prefix}.md`);
-  const htmlPath = path.join(args.outDir, `${args.prefix}.html`);
+  const jsonPath = path.join(args.outDir, `${safePrefix}.json`);
+  const mdPath = path.join(args.outDir, `${safePrefix}.md`);
+  const htmlPath = path.join(args.outDir, `${safePrefix}.html`);
 
   fs.writeFileSync(jsonPath, JSON.stringify(result, null, 2));
   fs.writeFileSync(mdPath, renderMarkdown(result, args.brand));

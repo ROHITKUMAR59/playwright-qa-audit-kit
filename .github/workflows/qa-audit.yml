@@ -30,17 +30,20 @@ jobs:
 
       - name: Run QA & Accessibility Audit
         shell: bash
+        env:
+          TARGET_URL: ${{ github.event.inputs.target_url }}
+          FAIL_UNDER: ${{ github.event.inputs.fail_under || '75' }}
         run: |
-          if [ -n "${{ github.event.inputs.target_url }}" ]; then
+          if [ -n "$TARGET_URL" ]; then
             node audit-cli.mjs \
-              --url "${{ github.event.inputs.target_url }}" \
+              --url "$TARGET_URL" \
               --out-dir audit-output \
-              --fail-under "${{ github.event.inputs.fail_under || '75' }}"
+              --fail-under "$FAIL_UNDER"
           else
             node audit-cli.mjs \
               --html ./storefront.html \
               --out-dir audit-output \
-              --fail-under "${{ github.event.inputs.fail_under || '75' }}"
+              --fail-under "$FAIL_UNDER"
           fi
 
       - name: Publish Markdown summary

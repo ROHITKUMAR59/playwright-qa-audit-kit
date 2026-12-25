@@ -1,0 +1,59 @@
+name: QA, Accessibility & Flake Triage Audit
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Optional public URL to audit (leave blank to audit Playwright JSON or local HTML)"
+        required: false
+        default: ""
+      fail_under:
+        description: "Minimum passing score (0-100)"
+        required: false
+        default: "75"
+
+permissions:
+  contents: read
+
+jobs:
+  qa-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run QA & Accessibility Audit
+        shell: bash
+        run: |
+          if [ -n "${{ github.event.inputs.target_url }}" ]; then
+            node audit-cli.mjs \
+              --url "${{ github.event.inputs.target_url }}" \
+              --out-dir audit-output \
+              --fail-under "${{ github.event.inputs.fail_under || '75' }}"
+          else
+            node audit-cli.mjs \
+              --html ./storefront.html \
+              --out-dir audit-output \
+              --fail-under "${{ github.event.inputs.fail_under || '75' }}"
+          fi
+
+      - name: Publish Markdown summary
+        if: always()
+        run: |
+          if [ -f audit-output/audit-report.md ]; then
+            cat audit-output/audit-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload audit report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-audit-report
+          path: audit-output/
+          retention-days: 14

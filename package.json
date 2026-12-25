@@ -1,0 +1,29 @@
+{
+  "name": "playwright-qa-audit-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency QA, Accessibility, Security Header & Playwright CI Flake Audit CLI with white-label HTML/MD/JSON reporting.",
+  "type": "module",
+  "bin": {
+    "qa-audit": "./audit-cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test audit-cli.test.mjs",
+    "demo": "node audit-cli.mjs --html ./fixtures/sample-page.html --headers ./fixtures/sample-headers.json --playwright-json ./fixtures/sample-playwright.json --out-dir ./sample-output --prefix sample-audit-report",
+    "audit:self": "node audit-cli.mjs --html ./storefront.html --out-dir ./sample-output --prefix storefront-audit --fail-under 85"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "playwright",
+    "qa",
+    "accessibility",
+    "wcag",
+    "flaky-tests",
+    "ci-cd",
+    "github-actions",
+    "audit"
+  ],
+  "author": "Rohit Kumar <rohitkumar5586@gmail.com>",
+  "license": "MIT"
+}

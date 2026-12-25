@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-25T12:50:18.267Z",
+  "target": "output/income-engine/playwright-qa-audit-kit/storefront.html",
+  "overallScore": 98,
+  "grade": "A",
+  "categories": {
+    "SEO": 94,
+    "Accessibility": 100,
+    "Performance": 100
+  },
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 3,
+    "info": 1
+  },
+  "findings": [
+    {
+      "id": "SEO-002",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Suboptimal <title> length (72 chars)",
+      "detail": "Recommended title length is 15–65 characters to avoid truncation in search results.",
+      "remediation": "Current title: \"48-Hour Playwright QA, Accessibility &amp; CI Health Audit — Rohit Kumar\""
+    },
+    {
+      "id": "SEO-005",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Missing canonical <link> tag",
+      "detail": "Prevents duplicate-content dilution across query-string variants.",
+      "remediation": "<link rel=\"canonical\" href=\"https://your-site.com/this-page\">"
+    },
+    {
+      "id": "SEO-006",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Incomplete Open Graph social tags (og:title / og:description)",
+      "detail": "Shared links on LinkedIn, Slack, and X will render poorly without OG metadata.",
+      "remediation": "<meta property=\"og:title\" content=\"...\">\n<meta property=\"og:description\" content=\"...\">"
+    },
+    {
+      "id": "SEC-000",
+      "category": "Security",
+      "severity": "info",
+      "title": "HTTP headers not provided",
+      "detail": "Run with --url <https://...> or --headers <file.json> to audit response security headers.",
+      "remediation": "node audit-cli.mjs --url https://your-site.com"
+    }
+  ],
+  "playwright": null
+}

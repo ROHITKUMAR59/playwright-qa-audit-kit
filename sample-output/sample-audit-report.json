@@ -1,0 +1,285 @@
+{
+  "generatedAt": "2026-12-25T12:45:02.689Z",
+  "target": "output/income-engine/playwright-qa-audit-kit/fixtures/sample-page.html",
+  "overallScore": 70,
+  "grade": "C",
+  "categories": {
+    "Security": 71,
+    "SEO": 79,
+    "Accessibility": 42,
+    "Performance": 78,
+    "Playwright CI": 78
+  },
+  "counts": {
+    "critical": 1,
+    "high": 9,
+    "medium": 6,
+    "low": 8,
+    "info": 0
+  },
+  "findings": [
+    {
+      "id": "A11Y-004",
+      "category": "Accessibility",
+      "severity": "critical",
+      "title": "1 form control(s) missing accessible label",
+      "detail": "Screen-reader users cannot identify unlabeled inputs (WCAG 1.3.1 / 4.1.2).",
+      "remediation": "<label for=\"email\">Work Email</label>\n<input id=\"email\" type=\"email\" name=\"email\">"
+    },
+    {
+      "id": "SEC-001",
+      "category": "Security",
+      "severity": "high",
+      "title": "Missing Strict-Transport-Security (HSTS) header",
+      "detail": "Browsers may allow downgraded HTTP connections on first visit, enabling MITM attacks.",
+      "remediation": "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"
+    },
+    {
+      "id": "SEC-002",
+      "category": "Security",
+      "severity": "high",
+      "title": "Missing Content-Security-Policy (CSP) header",
+      "detail": "Without CSP, XSS and unauthorized third-party script injection carry higher blast radius.",
+      "remediation": "Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; object-src 'none'; frame-ancestors 'none'"
+    },
+    {
+      "id": "SEO-004",
+      "category": "SEO",
+      "severity": "high",
+      "title": "Missing viewport meta tag",
+      "detail": "Breaks mobile responsiveness and hurts Core Web Vitals / mobile ranking.",
+      "remediation": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+      "id": "A11Y-001",
+      "category": "Accessibility",
+      "severity": "high",
+      "title": "Missing lang attribute on <html> element",
+      "detail": "Screen readers (JAWS, NVDA, VoiceOver) need lang to pick the correct pronunciation profile (WCAG 3.1.1).",
+      "remediation": "<html lang=\"en\">"
+    },
+    {
+      "id": "A11Y-003",
+      "category": "Accessibility",
+      "severity": "high",
+      "title": "1 image(s) missing alt attribute",
+      "detail": "Non-text content must have descriptive alt text, or alt=\"\" if decorative (WCAG 1.1.1).",
+      "remediation": "<img src=\"...\" alt=\"Concise description of the image\">"
+    },
+    {
+      "id": "A11Y-005",
+      "category": "Accessibility",
+      "severity": "high",
+      "title": "1 button(s) have no accessible name",
+      "detail": "Icon-only buttons without aria-label or text are announced simply as \"button\".",
+      "remediation": "<button type=\"button\" aria-label=\"Close dialog\">×</button>"
+    },
+    {
+      "id": "PERF-003",
+      "category": "Performance",
+      "severity": "high",
+      "title": "1 render-blocking <script> tag(s) in <head>",
+      "detail": "Synchronous external scripts pause HTML parsing and hurt First Contentful Paint / LCP.",
+      "remediation": "Add defer or async, or use type=\"module\": <script src=\"...\" defer></script>"
+    },
+    {
+      "id": "CI-001",
+      "category": "Playwright CI",
+      "severity": "high",
+      "title": "2 failing test(s) detected (60% pass rate)",
+      "detail": "Primary failure buckets: Timeout / Flake: 1, Selector Drift: 1, Auth / Session: 1.",
+      "remediation": "Fix critical App Bug / Selector Drift items first and quarantine confirmed flaky tests with explicit issue links."
+    },
+    {
+      "id": "CI-002",
+      "category": "Playwright CI",
+      "severity": "high",
+      "title": "1 flaky test(s) required retries (20% flake rate)",
+      "detail": "Retries mask root causes and add wasted CI minutes on every pull request.",
+      "remediation": "Eliminate hard timeouts, isolate test data via APIRequestContext, and enable trace: \"on-first-retry\"."
+    },
+    {
+      "id": "SEC-004",
+      "category": "Security",
+      "severity": "medium",
+      "title": "Missing X-Frame-Options (or CSP frame-ancestors)",
+      "detail": "Pages may be embedded in hostile iframes (clickjacking risk).",
+      "remediation": "X-Frame-Options: DENY"
+    },
+    {
+      "id": "SEO-003",
+      "category": "SEO",
+      "severity": "medium",
+      "title": "Missing meta description",
+      "detail": "Pages without a meta description lose control over search snippet CTR.",
+      "remediation": "<meta name=\"description\" content=\"Concise 120–155 char summary of this page.\">"
+    },
+    {
+      "id": "A11Y-002",
+      "category": "Accessibility",
+      "severity": "medium",
+      "title": "Missing <main> landmark",
+      "detail": "Keyboard and screen-reader users rely on landmark navigation to skip repeated chrome.",
+      "remediation": "Wrap the primary page content in <main>...</main>."
+    },
+    {
+      "id": "A11Y-008",
+      "category": "Accessibility",
+      "severity": "medium",
+      "title": "1 duplicate HTML id attribute(s) found",
+      "detail": "Duplicate IDs break label associations and aria-labelledby references: work-email.",
+      "remediation": "Ensure every id value on the page is unique."
+    },
+    {
+      "id": "PERF-004",
+      "category": "Performance",
+      "severity": "medium",
+      "title": "3 image(s) missing explicit width/height",
+      "detail": "Missing dimensions cause Cumulative Layout Shift (CLS) while images load.",
+      "remediation": "<img src=\"...\" width=\"800\" height=\"450\" loading=\"lazy\" alt=\"...\">"
+    },
+    {
+      "id": "PERF-006",
+      "category": "Performance",
+      "severity": "medium",
+      "title": "No HTTP compression detected (missing Content-Encoding)",
+      "detail": "Enable Brotli (br) or gzip on your CDN/reverse proxy to cut HTML transfer size by 60–80%.",
+      "remediation": "Enable gzip/brotli in Nginx, Cloudflare, Vercel, or your edge proxy."
+    },
+    {
+      "id": "SEC-006",
+      "category": "Security",
+      "severity": "low",
+      "title": "Missing Permissions-Policy header",
+      "detail": "Browser APIs (camera, microphone, geolocation) are not explicitly restricted.",
+      "remediation": "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+    },
+    {
+      "id": "SEC-007",
+      "category": "Security",
+      "severity": "low",
+      "title": "Tech stack disclosed via X-Powered-By (Express)",
+      "detail": "Exposing framework versions helps attackers target known CVEs faster.",
+      "remediation": "Disable X-Powered-By in your server/framework config (e.g. app.disable(\"x-powered-by\"))."
+    },
+    {
+      "id": "SEO-002",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Suboptimal <title> length (9 chars)",
+      "detail": "Recommended title length is 15–65 characters to avoid truncation in search results.",
+      "remediation": "Current title: \"Acme SaaS\""
+    },
+    {
+      "id": "SEO-005",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Missing canonical <link> tag",
+      "detail": "Prevents duplicate-content dilution across query-string variants.",
+      "remediation": "<link rel=\"canonical\" href=\"https://your-site.com/this-page\">"
+    },
+    {
+      "id": "SEO-006",
+      "category": "SEO",
+      "severity": "low",
+      "title": "Incomplete Open Graph social tags (og:title / og:description)",
+      "detail": "Shared links on LinkedIn, Slack, and X will render poorly without OG metadata.",
+      "remediation": "<meta property=\"og:title\" content=\"...\">\n<meta property=\"og:description\" content=\"...\">"
+    },
+    {
+      "id": "A11Y-007",
+      "category": "Accessibility",
+      "severity": "low",
+      "title": "Heading level jump detected (e.g., h1 → h3)",
+      "detail": "Skipping heading levels makes document navigation confusing for assistive tech users.",
+      "remediation": "Step headings sequentially: h1 → h2 → h3."
+    },
+    {
+      "id": "PERF-005",
+      "category": "Performance",
+      "severity": "low",
+      "title": "2 below-the-fold image(s) missing loading=\"lazy\"",
+      "detail": "Lazy-loading non-hero images saves bandwidth and speeds up initial page load.",
+      "remediation": "Add loading=\"lazy\" to images below the first viewport."
+    },
+    {
+      "id": "CI-003",
+      "category": "Playwright CI",
+      "severity": "low",
+      "title": "1 test(s) exceed 30s runtime",
+      "detail": "Slow E2E specs inflate pipeline feedback time and increase timeout flakes.",
+      "remediation": "Reuse storageState auth, seed state via API, and split suites using Playwright --shard=1/4."
+    }
+  ],
+  "playwright": {
+    "total": 5,
+    "passed": 2,
+    "flaky": 1,
+    "failed": 2,
+    "skipped": 0,
+    "passRate": 60,
+    "flakeRate": 20,
+    "avgDurationMs": 13300,
+    "bucketCounts": {
+      "Timeout / Flake": 1,
+      "Selector Drift": 1,
+      "Auth / Session": 1
+    },
+    "slowest": [
+      {
+        "title": "[chromium] checkout.spec.ts > completes card checkout end-to-end",
+        "durationMs": 46900,
+        "status": "flaky"
+      },
+      {
+        "title": "[chromium] checkout.spec.ts > applies valid promo code",
+        "durationMs": 8400,
+        "status": "unexpected"
+      },
+      {
+        "title": "[firefox] auth.spec.ts > redirects expired session to login",
+        "durationMs": 5100,
+        "status": "unexpected"
+      },
+      {
+        "title": "[chromium] checkout.spec.ts > displays order summary totals",
+        "durationMs": 3200,
+        "status": "expected"
+      },
+      {
+        "title": "[chromium] auth.spec.ts > loads dashboard with seeded user",
+        "durationMs": 2900,
+        "status": "expected"
+      }
+    ],
+    "triagedFailures": [
+      {
+        "title": "[chromium] checkout.spec.ts > completes card checkout end-to-end",
+        "status": "flaky",
+        "durationMs": 46900,
+        "retries": 1,
+        "bucket": "Timeout / Flake",
+        "advice": "Check slow API responses, replace hard sleeps with web-first assertions, and trace network timing.",
+        "errorSnippet": "Test timeout of 30000ms exceeded while waiting for payment confirmation"
+      },
+      {
+        "title": "[chromium] checkout.spec.ts > applies valid promo code",
+        "status": "unexpected",
+        "durationMs": 8400,
+        "retries": 0,
+        "bucket": "Selector Drift",
+        "advice": "Prefer resilient getByRole / getByLabel / data-testid locators over brittle CSS/XPath selectors.",
+        "errorSnippet": "Error: locator.click: strict mode violation: locator('.apply-btn') resolved to 2 elements"
+      },
+      {
+        "title": "[firefox] auth.spec.ts > redirects expired session to login",
+        "status": "unexpected",
+        "durationMs": 5100,
+        "retries": 0,
+        "bucket": "Auth / Session",
+        "advice": "Verify storageState freshness and token expiry; re-seed auth state per worker setup project.",
+        "errorSnippet": "Error: Received HTTP 401 Unauthorized when refreshing storageState session"
+      }
+    ]
+  }
+}

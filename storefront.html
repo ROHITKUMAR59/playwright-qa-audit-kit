@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48-Hour Playwright QA, Accessibility &amp; CI Health Audit — Rohit Kumar</title>
+  <meta name="description" content="Fixed-scope Playwright, CI/CD, WCAG accessibility, and flake-triage audits for SaaS teams and agencies. Ship faster with fewer production bugs.">
+  <style>
+    :root {
+      --bg:#090e1c; --surface:#11192f; --surface-2:#0d1426; --border:#233052;
+      --text:#f1f5ff; --muted:#9db0d4; --accent:#6366f1; --accent-2:#10b981;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:#a5b4fc; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    header { padding:20px 0; border-bottom:1px solid var(--border); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .logo { font-weight:700; font-size:17px; color:var(--text); text-decoration:none; }
+    .nav-links { display:flex; gap:18px; align-items:center; font-size:14px; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:11px 20px; border-radius:10px; border:0; cursor:pointer; font-size:15px; }
+    .btn-ghost { background:transparent; border:1px solid var(--border); color:var(--text); }
+    .hero { padding:64px 0 48px; text-align:center; }
+    .pill { display:inline-block; padding:5px 12px; border-radius:999px; background:#1b2547; color:#c7d2fe; font-size:13px; margin-bottom:16px; }
+    h1 { font-size:clamp(30px,5vw,48px); line-height:1.15; margin:0 auto 16px; max-width:820px; }
+    .lead { color:var(--muted); font-size:18px; max-width:680px; margin:0 auto 28px; }
+    .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .trust { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:32px; color:var(--muted); font-size:13.5px; }
+    section { padding:44px 0; }
+    h2 { font-size:28px; margin:0 0 10px; text-align:center; }
+    .sub { color:var(--muted); text-align:center; max-width:640px; margin:0 auto 30px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; }
+    .card h3 { margin:0 0 8px; font-size:19px; }
+    .card p { margin:0; color:var(--muted); font-size:14.5px; }
+    .price-card { display:flex; flex-direction:column; justify-content:space-between; }
+    .price-card.featured { border-color:var(--accent); background:linear-gradient(180deg,#171e42,var(--surface)); }
+    .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+    .price small { font-size:14px; color:var(--muted); font-weight:400; }
+    ul.features { list-style:none; padding:0; margin:16px 0 22px; font-size:14px; color:#d7e0f5; }
+    ul.features li { margin-bottom:8px; padding-left:20px; position:relative; }
+    ul.features li::before { content:"✓"; position:absolute; left:0; color:var(--accent-2); font-weight:700; }
+    .calc { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; align-items:center; }
+    .field { margin-bottom:14px; }
+    .field label { display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px; }
+    .field input[type=range] { width:100%; accent-color:var(--accent); }
+    .result-box { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:22px; text-align:center; }
+    .result-num { font-size:38px; font-weight:800; color:var(--accent-2); margin:6px 0; }
+    footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">Rohit Kumar &middot; QA &amp; CI Engineering</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#included">What's Audited</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=48-Hour%20QA%20Audit%20Inquiry">Request Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">Built by an 11+ yr Lead SDET &middot; M.Tech BITS Pilani</span>
+      <h1>Stop Shipping Broken Flows &amp; Losing Hours to Flaky CI</h1>
+      <p class="lead">Get a crisp, executive-ready <strong>Playwright, Security, WCAG Accessibility &amp; CI Flake Audit</strong> in 48 hours—with copy-paste fixes and zero fluff.</p>
+      <div class="cta-row">
+        <a class="btn" href="#pricing">See Packages</a>
+        <a class="btn btn-ghost" href="sample-output/sample-audit-report.html">View Sample Audit Report</a>
+      </div>
+      <div class="trust">
+        <span>Enterprise QA: Banking &middot; Insurance &middot; Logistics</span>
+        <span>GitHub Actions (GH-200) &middot; Copilot (GH-300)</span>
+        <span>Azure AI (AI-102) &middot; Agentic AI (GH-600)</span>
+      </div>
+    </section>
+
+    <section id="included">
+      <h2>Everything Covered in One Fixed-Scope Audit</h2>
+      <p class="sub">No vague slide decks. Every finding ships with severity ranking, root cause, and ready-to-paste remediation code.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Playwright CI &amp; Flake Triage</h3>
+          <p>Classifies every failing or flaky test into Timeout/Flake, Selector Drift, Auth/Session, Network/Infra, or real App Bug—plus slow-spec bottlenecks.</p>
+        </article>
+        <article class="card">
+          <h3>WCAG 2.2 AA Quick Wins</h3>
+          <p>Catches unlabeled form controls, missing alt text, empty buttons, duplicate IDs, landmark gaps, and heading jumps before customers or audits do.</p>
+        </article>
+        <article class="card">
+          <h3>Security &amp; Perf Hygiene</h3>
+          <p>Checks HSTS, CSP, clickjacking headers, X-Powered-By leaks, render-blocking scripts, HTML weight, compression, and CLS image attributes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="roi">
+      <h2>What Are Flaky Tests Costing Your Team?</h2>
+      <p class="sub">Adjust the sliders to estimate wasted engineering cost every month from slow, unreliable E2E pipelines.</p>
+      <div class="calc">
+        <div>
+          <div class="field">
+            <label for="devs"><span>Engineers waiting on CI</span><strong id="devs-val">6</strong></label>
+            <input id="devs" type="range" min="1" max="30" value="6">
+          </div>
+          <div class="field">
+            <label for="hours"><span>Hours lost / engineer / week</span><strong id="hours-val">2.5 hrs</strong></label>
+            <input id="hours" type="range" min="0.5" max="10" step="0.5" value="2.5">
+          </div>
+          <div class="field">
+            <label for="rate"><span>Blended hourly cost (USD)</span><strong id="rate-val">$65/hr</strong></label>
+            <input id="rate" type="range" min="20" max="150" step="5" value="65">
+          </div>
+        </div>
+        <div class="result-box">
+          <div style="color:var(--muted);font-size:14px">Estimated Monthly Cost of Flaky / Slow CI</div>
+          <div class="result-num" id="monthly-cost">$3,900</div>
+          <p style="margin:6px 0 18px;color:var(--muted);font-size:13.5px">That's <strong id="annual-cost">$46,800/year</strong> in preventable drag. A single $299 audit pays for itself in days.</p>
+          <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=Fix%20Our%20Playwright%20CI%20Pipeline">Cut Our CI Waste</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Simple, Transparent Packages</h2>
+      <p class="sub">Pick the DIY toolkit or let me deliver the finished audit and CI workflow directly.</p>
+      <div class="grid-3">
+        <article class="card price-card">
+          <div>
+            <h3>DIY Audit Kit (Digital)</h3>
+            <div class="price">$39 <small>one-time</small></div>
+            <p>For SDETs, freelancers &amp; teams who want the white-label CLI.</p>
+            <ul class="features">
+              <li>Zero-dependency Audit CLI (<code>audit-cli.mjs</code>)</li>
+              <li>White-label HTML, Markdown &amp; JSON reports</li>
+              <li>Playwright JSON flake &amp; failure triage</li>
+              <li>GitHub Actions <code>--fail-under</code> CI gate snippet</li>
+              <li>Outreach templates &amp; storefront page</li>
+            </ul>
+          </div>
+          <!-- Replace href with your live Gumroad or Lemon Squeezy link -->
+          <a class="btn btn-ghost" href="mailto:rohitkumar5586@gmail.com?subject=Buy%20Playwright%20QA%20Audit%20Kit%20(%2439)">Get the Kit</a>
+        </article>
+
+        <article class="card price-card featured">
+          <div>
+            <h3>48-Hour Health Audit</h3>
+            <div class="price">$299 <small>fixed scope</small></div>
+            <p>Best for SaaS startups &amp; agencies preparing a release.</p>
+            <ul class="features">
+              <li>Full public URL + Playwright JSON audit</li>
+              <li>Executive HTML + Markdown remediation report</li>
+              <li>Top 10 prioritized bugs with copy-paste fixes</li>
+              <li>15-minute Loom video walkthrough</li>
+              <li>100% satisfaction guarantee</li>
+            </ul>
+          </div>
+          <!-- Replace href with your live Topmate / Calendly / Razorpay link -->
+          <a class="btn" href="mailto:rohitkumar5586@gmail.com?subject=Book%2048-Hour%20QA%20Audit%20(%24299)">Book 48-Hr Audit</a>
+        </article>
+
+        <article class="card price-card">
+          <div>
+            <h3>Audit + CI Setup Sprint</h3>
+            <div class="price">$799 <small>1-week sprint</small></div>
+            <p>Hands-on implementation into your GitHub repository.</p>
+            <ul class="features">
+              <li>Everything in the 48-Hour Health Audit</li>
+              <li>Playwright smoke + WCAG a11y gate PR</li>
+              <li>Sharded GitHub Actions workflow template</li>
+              <li>Artifact/trace upload &amp; failure triage summary</li>
+              <li>30-min team handover call</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="mailto:rohitkumar5586@gmail.com?subject=Book%20Audit%20%2B%20CI%20Setup%20Sprint%20(%24799)">Book Sprint</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Rohit Kumar</strong> &middot; Lead SDET &amp; CI/CD Engineer &middot; Bangalore, India (IST)</p>
+      <p>
+        <a href="https://github.com/ROHITKUMAR59">GitHub</a> &middot;
+        <a href="https://www.linkedin.com/in/rohit-kumar-engineer">LinkedIn</a> &middot;
+        <a href="mailto:rohitkumar5586@gmail.com">rohitkumar5586@gmail.com</a>
+      </p>
+      <p style="font-size:12px;opacity:.75">Update the checkout/booking links above with your live Gumroad, Lemon Squeezy, Topmate, or Calendly URLs before deploying.</p>
+    </div>
+  </footer>
+
+  <script>
+    const devs = document.getElementById('devs');
+    const hours = document.getElementById('hours');
+    const rate = document.getElementById('rate');
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    function update() {
+      const d = Number(devs.value);
+      const h = Number(hours.value);
+      const r = Number(rate.value);
+      document.getElementById('devs-val').textContent = String(d);
+      document.getElementById('hours-val').textContent = h + ' hrs';
+      document.getElementById('rate-val').textContent = '$' + r + '/hr';
+      const monthly = d * h * r * 4;
+      document.getElementById('monthly-cost').textContent = fmt(monthly);
+      document.getElementById('annual-cost').textContent = fmt(monthly * 12) + '/year';
+    }
+    [devs, hours, rate].forEach(el => el.addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>

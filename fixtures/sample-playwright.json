@@ -1,0 +1,90 @@
+{
+  "suites": [
+    {
+      "title": "checkout.spec.ts",
+      "specs": [
+        {
+          "title": "completes card checkout end-to-end",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "status": "flaky",
+              "results": [
+                {
+                  "status": "timedOut",
+                  "duration": 32100,
+                  "error": { "message": "Test timeout of 30000ms exceeded while waiting for payment confirmation" }
+                },
+                {
+                  "status": "passed",
+                  "duration": 14800
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "applies valid promo code",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "status": "unexpected",
+              "results": [
+                {
+                  "status": "failed",
+                  "duration": 8400,
+                  "error": { "message": "Error: locator.click: strict mode violation: locator('.apply-btn') resolved to 2 elements" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "displays order summary totals",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "status": "expected",
+              "results": [
+                { "status": "passed", "duration": 3200 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "auth.spec.ts",
+      "specs": [
+        {
+          "title": "redirects expired session to login",
+          "tests": [
+            {
+              "projectName": "firefox",
+              "status": "unexpected",
+              "results": [
+                {
+                  "status": "failed",
+                  "duration": 5100,
+                  "error": { "message": "Error: Received HTTP 401 Unauthorized when refreshing storageState session" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "loads dashboard with seeded user",
+          "tests": [
+            {
+              "projectName": "chromium",
+              "status": "expected",
+              "results": [
+                { "status": "passed", "duration": 2900 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

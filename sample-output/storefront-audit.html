@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Health Audit — output/income-engine/playwright-qa-audit-kit/storefront.html</title>
+  <style>
+    :root { --bg:#0b1020; --surface:#121a30; --border:#243052; --text:#eef2ff; --muted:#9fb0d0; --accent:#6366f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
+    .hero { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; }
+    .eyebrow { color:#a5b4fc; font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin:0 0 6px; }
+    h1 { margin:0 0 8px; font-size:26px; word-break:break-word; }
+    h2 { margin:0 0 16px; font-size:20px; }
+    h3 { margin:6px 0 6px; font-size:16px; }
+    .muted { color:var(--muted); margin:0; font-size:14px; }
+    .gauge { position:relative; width:132px; height:132px; flex:none; }
+    .gauge svg { transform:rotate(-90deg); }
+    .gauge-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .gauge-text strong { font-size:32px; line-height:1; }
+    .gauge-text span { font-size:13px; color:var(--muted); margin-top:4px; }
+    .cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:20px 0; }
+    .cat-card, .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:20px; }
+    .cat-card { margin-bottom:0; }
+    .cat-top { display:flex; justify-content:space-between; margin-bottom:10px; font-size:14px; }
+    .bar { height:8px; border-radius:999px; background:#1e2948; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:18px; }
+    .kpi { background:#0e1528; border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .kpi span { display:block; color:var(--muted); font-size:12px; }
+    .kpi strong { font-size:19px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .filters button { background:#182341; color:var(--text); border:1px solid var(--border); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:13px; }
+    .filters button.active { background:var(--accent); border-color:var(--accent); }
+    .finding { background:#0e1528; border:1px solid var(--border); border-left:4px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+    .sev-critical { border-left-color:#ef4444; } .sev-high { border-left-color:#f97316; } .sev-medium { border-left-color:#f59e0b; } .sev-low { border-left-color:#38bdf8; }
+    .finding-head { display:flex; gap:8px; align-items:center; font-size:12px; }
+    .badge { padding:2px 8px; border-radius:999px; text-transform:uppercase; font-weight:700; font-size:11px; }
+    .badge-critical { background:#450a0a; color:#fca5a5; } .badge-high { background:#431407; color:#fdba74; }
+    .badge-medium { background:#451a03; color:#fcd34d; } .badge-low { background:#082f49; color:#7dd3fc; } .badge-info { background:#1e293b; color:#cbd5e1; }
+    .fid, .fcat { color:var(--muted); }
+    .finding p { margin:4px 0 10px; color:var(--muted); font-size:14px; }
+    pre { margin:0; padding:10px 12px; background:#070b17; border:1px solid #1d2846; border-radius:8px; overflow-x:auto; font-size:12.5px; color:#c7d2fe; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .cta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; border-radius:14px; padding:22px 24px; }
+    .btn { display:inline-block; background:#6366f1; color:#fff; text-decoration:none; font-weight:600; padding:10px 18px; border-radius:10px; }
+    @media print { body { background:#fff; color:#111; } .hero,.card,.cat-card,.finding,.kpi { background:#fff; border-color:#ddd; } pre { background:#f5f5f5; color:#111; } .filters { display:none; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Rohit Kumar QA &amp; CI Engineering</p>
+        <h1>QA, Accessibility &amp; CI Health Audit</h1>
+        <p class="muted">Target: output/income-engine/playwright-qa-audit-kit/storefront.html &middot; Generated 2026-12-25</p>
+        <p class="muted" style="margin-top:8px">0 Critical &middot; 0 High &middot; 0 Medium &middot; 3 Low findings</p>
+      </div>
+      <div class="gauge" aria-label="Overall score 98 out of 100">
+        <svg width="132" height="132">
+          <circle cx="66" cy="66" r="52" fill="none" stroke="#1e2948" stroke-width="12"/>
+          <circle cx="66" cy="66" r="52" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="6.5"/>
+        </svg>
+        <div class="gauge-text"><strong>98</strong><span>Grade A</span></div>
+      </div>
+    </section>
+
+    <div class="cat-grid"><div class="cat-card">
+        <div class="cat-top"><span>SEO</span><strong style="color:#10b981">94/100</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:94%;background:#10b981"></div></div>
+      </div>
+<div class="cat-card">
+        <div class="cat-top"><span>Accessibility</span><strong style="color:#10b981">100/100</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:100%;background:#10b981"></div></div>
+      </div>
+<div class="cat-card">
+        <div class="cat-top"><span>Performance</span><strong style="color:#10b981">100/100</strong></div>
+        <div class="bar"><div class="bar-fill" style="width:100%;background:#10b981"></div></div>
+      </div></div>
+
+    
+
+    <section class="card">
+      <h2>Prioritized Findings &amp; Remediation</h2>
+      <div class="filters" role="group" aria-label="Filter findings by severity">
+        <button class="active" data-filter="all">All (4)</button>
+        <button data-filter="critical">Critical (0)</button>
+        <button data-filter="high">High (0)</button>
+        <button data-filter="medium">Medium (0)</button>
+        <button data-filter="low">Low (3)</button>
+      </div>
+      <div id="findings-list"><article class="finding sev-low" data-sev="low">
+      <div class="finding-head">
+        <span class="badge badge-low">low</span>
+        <span class="fid">SEO-002</span>
+        <span class="fcat">SEO</span>
+      </div>
+      <h3>Suboptimal &lt;title&gt; length (72 chars)</h3>
+      <p>Recommended title length is 15–65 characters to avoid truncation in search results.</p>
+      <pre><code>Current title: &quot;48-Hour Playwright QA, Accessibility &amp;amp; CI Health Audit — Rohit Kumar&quot;</code></pre>
+    </article>
+<article class="finding sev-low" data-sev="low">
+      <div class="finding-head">
+        <span class="badge badge-low">low</span>
+        <span class="fid">SEO-005</span>
+        <span class="fcat">SEO</span>
+      </div>
+      <h3>Missing canonical &lt;link&gt; tag</h3>
+      <p>Prevents duplicate-content dilution across query-string variants.</p>
+      <pre><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://your-site.com/this-page&quot;&gt;</code></pre>
+    </article>
+<article class="finding sev-low" data-sev="low">
+      <div class="finding-head">
+        <span class="badge badge-low">low</span>
+        <span class="fid">SEO-006</span>
+        <span class="fcat">SEO</span>
+      </div>
+      <h3>Incomplete Open Graph social tags (og:title / og:description)</h3>
+      <p>Shared links on LinkedIn, Slack, and X will render poorly without OG metadata.</p>
+      <pre><code>&lt;meta property=&quot;og:title&quot; content=&quot;...&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;...&quot;&gt;</code></pre>
+    </article>
+<article class="finding sev-info" data-sev="info">
+      <div class="finding-head">
+        <span class="badge badge-info">info</span>
+        <span class="fid">SEC-000</span>
+        <span class="fcat">Security</span>
+      </div>
+      <h3>HTTP headers not provided</h3>
+      <p>Run with --url &lt;https://...&gt; or --headers &lt;file.json&gt; to audit response security headers.</p>
+      <pre><code>node audit-cli.mjs --url https://your-site.com</code></pre>
+    </article></div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2 style="margin-bottom:4px">Want these fixed &amp; gated in GitHub Actions?</h2>
+        <p class="muted">Book a 48-hour remediation sprint or Playwright + CI setup with Rohit Kumar QA &amp; CI Engineering (rohitkumar5586@gmail.com).</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/rohit-kumar-engineer">Book Follow-Up Review</a>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll('.filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#findings-list .finding').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.sev === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

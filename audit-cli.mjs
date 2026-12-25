@@ -682,7 +682,7 @@ export function auditPlaywrightReport(reportJson) {
       category: 'Playwright CI',
       severity: failed >= 3 ? 'critical' : 'high',
       title: `${failed} failing test(s) detected (${passRate}% pass rate)`,
-      detail: `Primary failure buckets: ${Object.entries(bucketCounts).map(([k, v]) => `${k}: ${v}`).join(', ')}.`,
+      detail: `Failure/flake buckets: ${Object.entries(bucketCounts).map(([k, v]) => `${k}: ${v}`).join(', ')}.`,
       remediation: 'Fix critical App Bug / Selector Drift items first and quarantine confirmed flaky tests with explicit issue links.',
     });
   }
@@ -982,8 +982,15 @@ async function fetchUrl(url, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: controller.signal, redirect: 'follow' });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      redirect: 'follow',
+      headers: { 'user-agent': 'playwright-qa-audit-kit/1.0 (+https://github.com/ROHITKUMAR59/playwright-qa-audit-kit)' },
+    });
     const html = await res.text();
+    if (res.status >= 400) {
+      console.warn(`Warning: ${url} returned HTTP ${res.status}`);
+    }
     const headers = {};
     res.headers.forEach((v, k) => { headers[k] = v; });
     return { html, headers, status: res.status };

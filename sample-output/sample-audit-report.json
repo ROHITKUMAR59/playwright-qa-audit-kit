@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:20:04.868Z",
+  "generatedAt": "2026-12-25T13:21:27.284Z",
   "target": "output/income-engine/playwright-qa-audit-kit/fixtures/sample-page.html",
   "overallScore": 70,
   "grade": "C",
@@ -87,7 +87,7 @@
       "category": "Playwright CI",
       "severity": "high",
       "title": "2 failing test(s) detected (60% pass rate)",
-      "detail": "Primary failure buckets: Timeout / Flake: 1, Selector Drift: 1, Auth / Session: 1.",
+      "detail": "Failure/flake buckets: Timeout / Flake: 1, Selector Drift: 1, Auth / Session: 1.",
       "remediation": "Fix critical App Bug / Selector Drift items first and quarantine confirmed flaky tests with explicit issue links."
     },
     {

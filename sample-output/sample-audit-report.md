@@ -61,7 +61,7 @@ Synchronous external scripts pause HTML parsing and hurt First Contentful Paint 
 - **Fix:** `Add defer or async, or use type="module": <script src="..." defer></script>`
 
 ### [HIGH] CI-001 — 2 failing test(s) detected (60% pass rate) (Playwright CI)
-Primary failure buckets: Timeout / Flake: 1, Selector Drift: 1, Auth / Session: 1.
+Failure/flake buckets: Timeout / Flake: 1, Selector Drift: 1, Auth / Session: 1.
 - **Fix:** `Fix critical App Bug / Selector Drift items first and quarantine confirmed flaky tests with explicit issue links.`
 
 ### [HIGH] CI-002 — 1 flaky test(s) required retries (20% flake rate) (Playwright CI)
